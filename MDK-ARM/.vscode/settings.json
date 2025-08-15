@@ -1,0 +1,25 @@
+{
+    "C_Cpp.errorSquiggles": "disabled",
+    "files.associations": {
+        "main.h": "c",
+        "led.h": "c",
+        "py32f0xx_hal.h": "c",
+        "key.h": "c",
+        "flash.h": "c",
+        "uart.h": "c",
+        "iwdog.h": "c",
+        "py32f040_hal_conf.h": "c",
+        "dmx_rdm.h": "c",
+        "rs_interfaces.h": "c",
+        "uart_init_template.h": "c",
+        "rdm_output.h": "c",
+        "rdm_input.h": "c",
+        "dmx.h": "c",
+        "dmx_rdm_config.h": "c",
+        "dmx_rdm_uart.h": "c",
+        "dr_types.h": "c",
+        "dr_internal.h": "c",
+        "dr_task.h": "c"
+    },
+    "C_Cpp.dimInactiveRegions": true
+}

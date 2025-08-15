@@ -1,0 +1,14 @@
+.\objects\rdm_output.o: ..\..\dmx-rdm\src\rdm_output.c
+.\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/dr_internal.h
+.\objects\rdm_output.o: D:\MDK5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\rdm_output.o: D:\MDK5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/../dmx_rdm.h
+.\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/.././inc/dr_config.h
+.\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/.././inc/dr_types.h
+.\objects\rdm_output.o: D:\MDK5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/dmx.h
+.\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/rdm.h
+.\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/rdm_output.h
+.\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/rdm_input.h
+.\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/dr_line.h
+.\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/dr_task.h
