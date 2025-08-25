@@ -413,11 +413,6 @@
               <FilePath>..\Src\main.c</FilePath>
             </File>
             <File>
-              <FileName>dmx_rdm_uart.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Src\dmx_rdm_uart.c</FilePath>
-            </File>
-            <File>
               <FileName>py32f040_hal_msp.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Src\py32f040_hal_msp.c</FilePath>
@@ -431,6 +426,18 @@
         </Group>
         <Group>
           <GroupName>Hardware</GroupName>
+          <Files>
+            <File>
+              <FileName>rgb5050.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Src\rgb5050.c</FilePath>
+            </File>
+            <File>
+              <FileName>dmx_rdm_uart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Src\dmx_rdm_uart.c</FilePath>
+            </File>
+          </Files>
         </Group>
         <Group>
           <GroupName>dmx_rdm</GroupName>

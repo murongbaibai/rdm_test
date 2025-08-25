@@ -19,7 +19,8 @@
         "dmx_rdm_uart.h": "c",
         "dr_types.h": "c",
         "dr_internal.h": "c",
-        "dr_task.h": "c"
+        "dr_task.h": "c",
+        "rgb5050.h": "c"
     },
     "C_Cpp.dimInactiveRegions": true
 }

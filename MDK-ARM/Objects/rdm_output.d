@@ -8,7 +8,6 @@
 .\objects\rdm_output.o: D:\MDK5\ARM\ARMCC\Bin\..\include\stdlib.h
 .\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/dmx.h
 .\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/rdm.h
-.\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/rdm_output.h
 .\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/rdm_input.h
 .\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/dr_line.h
 .\objects\rdm_output.o: ..\..\dmx-rdm\src\../inc/dr_task.h

@@ -50,6 +50,7 @@ extern "C" {
 /* Private includes ----------------------------------------------------------*/
 #include "dmx_rdm.h"
 #include "dmx_rdm_uart.h"
+#include "rgb5050.h"
 
 /* Exported variables prototypes ---------------------------------------------*/
 /* Exported functions prototypes ---------------------------------------------*/

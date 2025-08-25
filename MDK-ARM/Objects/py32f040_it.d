@@ -32,4 +32,5 @@
 .\objects\py32f040_it.o: ..\..\dmx-rdm\./inc/dr_config.h
 .\objects\py32f040_it.o: ..\..\dmx-rdm\./inc/dr_types.h
 .\objects\py32f040_it.o: ..\Inc\dmx_rdm_uart.h
+.\objects\py32f040_it.o: ..\Inc\rgb5050.h
 .\objects\py32f040_it.o: ..\Inc\py32f040_it.h

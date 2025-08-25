@@ -32,3 +32,4 @@
 .\objects\py32f040_hal_msp.o: ..\..\dmx-rdm\./inc/dr_config.h
 .\objects\py32f040_hal_msp.o: ..\..\dmx-rdm\./inc/dr_types.h
 .\objects\py32f040_hal_msp.o: ..\Inc\dmx_rdm_uart.h
+.\objects\py32f040_hal_msp.o: ..\Inc\rgb5050.h

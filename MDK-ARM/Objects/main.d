@@ -32,3 +32,4 @@
 .\objects\main.o: ..\..\dmx-rdm\./inc/dr_config.h
 .\objects\main.o: ..\..\dmx-rdm\./inc/dr_types.h
 .\objects\main.o: ..\Inc\dmx_rdm_uart.h
+.\objects\main.o: ..\Inc\rgb5050.h

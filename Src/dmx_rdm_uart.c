@@ -3,43 +3,43 @@
 /*
   ******************************************************************************
   * @author  MURONGBAI 3216147898@qq.com
-  * @brief   ±¾´úÂëÓÉÄ½Èİ°×¿ª·¢¡¢×ñÑ­MITĞí¿ÉĞ­Òé¡¢×ªÔØĞè±êÃ÷±¾´ÊÌõ
+  * @brief   æœ¬ä»£ç ç”±æ…•å®¹ç™½å¼€å‘ã€éµå¾ªMITè®¸å¯åè®®ã€è½¬è½½éœ€æ ‡æ˜æœ¬è¯æ¡
   * @date    2025.6.24
   ******************************************************************************
 */
 /* 
- *    DMX+RDMĞ­ÒéĞèÒªÊµÏÖµÄ½Ó¿Ú:
- *          //´®¿Ú½ÓÊÕÍê³É½Ó¿Ú
+ *    DMX+RDMåè®®éœ€è¦å®ç°çš„æ¥å£:
+ *          //ä¸²å£æ¥æ”¶å®Œæˆæ¥å£
  *          void dr_uart_rxcomplete_handle(dr_line_t *dr_line);
- *          //´®¿Ú¶Ï¿ªĞÅºÅ½Ó¿Ú
+ *          //ä¸²å£æ–­å¼€ä¿¡å·æ¥å£
  *          void dr_break_handle(dr_line_t *dr_line);
- *          //´®¿Ú·¢ËÍÍê³É½Ó¿Ú
+ *          //ä¸²å£å‘é€å®Œæˆæ¥å£
  *          void dr_uart_txcomplete_handle(dr_line_t *dr_line);
- *          //´®¿Ú´íÎóÖØÆô½Ó¿Ú
+ *          //ä¸²å£é”™è¯¯é‡å¯æ¥å£
  *          void dr_uart_error_handle(dr_line_t *dr_line);
- *          //DMX+RDMĞÄÌø½Ó¿Ú
+ *          //DMX+RDMå¿ƒè·³æ¥å£
  *          void dr_tick_inc(uint8_t nms);
- *          //DMX+RDMÈÎÎñ´¦Àí½Ó¿Ú
+ *          //DMX+RDMä»»åŠ¡å¤„ç†æ¥å£
  *          void dr_task_handle(void);
- *    ĞèÒªÊµÏÖµÄ²Ù×÷¼¯ºÏ
+ *    éœ€è¦å®ç°çš„æ“ä½œé›†åˆ
  *          dr_line_funs_t funs;
  */
 
 
-/************************ DMX/UARTÓ²¼şÅäÖÃ ************************/
+/************************ DMX/UARTç¡¬ä»¶é…ç½® ************************/
 #define USE_UART_INIT_TEMPLATE 1
 #if USE_UART_INIT_TEMPLATE
 /*
- * DMX LIN 1 Ó²¼şÒı½ÅÅäÖÃ
+ * DMX LIN 1 ç¡¬ä»¶å¼•è„šé…ç½®
  * TX  PB6 (UART1)
  * RX  PB7 (UART1) 
- * RDE PB5 (·½Ïò¿ØÖÆ)
+ * RDE PB5 (æ–¹å‘æ§åˆ¶)
  */
 #define DR_LINE1_UART_CLK_ENABLE()     __HAL_RCC_USART1_CLK_ENABLE()
 #define DR_LINE1_DMA_CLK_ENABLE()      __HAL_RCC_DMA_CLK_ENABLE()
 #define DR_LINE1_UART                  USART1
 
-/* GPIO Òı½ÅÅäÖÃ */
+/* GPIO å¼•è„šé…ç½® */
 #define DR_LINE1_RDE_PORT              GPIOB
 #define DR_LINE1_RDE_PIN               GPIO_PIN_5
 #define DR_LINE1_TX_PORT               GPIOB  
@@ -49,34 +49,34 @@
 #define DR_LINE1_RX_PIN                GPIO_PIN_7
 #define DR_LINE1_RX_AF                 GPIO_AF0_USART1
 
-/* DMA Í¨µÀÅäÖÃ */
+/* DMA é€šé“é…ç½® */
 #define DR_LINE1_TX_DMA_CHANNEL        DMA1_Channel1
 #define DR_LINE1_RX_DMA_CHANNEL        DMA1_Channel2
 #define DR_LINE1_TX_DMA_CHANNEL_MAP    DMA_CHANNEL_MAP_USART1_WR
 
-/* ÖĞ¶ÏÅäÖÃ */  
+/* ä¸­æ–­é…ç½® */  
 #define DR_LINE1_UART_IRQN             USART1_IRQn
 #define DR_LINE1_UART_IRQHANDLER       USART1_IRQHandler
 #define DR_LINE1_TX_DMA_IRQN           DMA1_Channel1_IRQn
 #define DR_LINE1_TX_DMA_IRQHANDLER     DMA1_Channel1_IRQHandler
 
-/************************ µ¥Â·DMX³õÊ¼»¯ÊµÏÖ ************************/
+/************************ å•è·¯DMXåˆå§‹åŒ–å®ç° ************************/
 
-/* È«¾Ö±äÁ¿ÉùÃ÷ */
+/* å…¨å±€å˜é‡å£°æ˜ */
 dr_line_t *dr_line1;
 static UART_HandleTypeDef dr_line1_uart;
 static DMA_HandleTypeDef dr_line1_tx_dma; 
 static DMA_HandleTypeDef dr_line1_rx_dma;
 
-/* ·½Ïò¿ØÖÆºê¶¨Òå */
+/* æ–¹å‘æ§åˆ¶å®å®šä¹‰ */
 #define DMX_LIN1_RECV() HAL_GPIO_WritePin(DR_LINE1_RDE_PORT, DR_LINE1_RDE_PIN, GPIO_PIN_RESET)
 #define DMX_LIN1_SEND() HAL_GPIO_WritePin(DR_LINE1_RDE_PORT, DR_LINE1_RDE_PIN, GPIO_PIN_SET)
 
 /**
- * @brief ¸Ä±äDMXÏßÂ·¹¤×÷Ä£Ê½
- * @param dr_line DMXÏßÂ·Ö¸Õë
- * @param mode ¹¤×÷Ä£Ê½
- * @note ¿ØÖÆÊÕ·¢·½ÏòÇĞ»»
+ * @brief æ”¹å˜DMXçº¿è·¯å·¥ä½œæ¨¡å¼
+ * @param dr_line DMXçº¿è·¯æŒ‡é’ˆ
+ * @param mode å·¥ä½œæ¨¡å¼
+ * @note æ§åˆ¶æ”¶å‘æ–¹å‘åˆ‡æ¢
  */
 static void dr_line1_change_mode(dr_line_t *dr_line, enum dr_mode mode)
 {
@@ -84,82 +84,82 @@ static void dr_line1_change_mode(dr_line_t *dr_line, enum dr_mode mode)
         switch(mode) {
             case DR_SEND_DATA:
             case DR_SEND_RESET:
-                DMX_LIN1_SEND();  // ÉèÖÃÎª·¢ËÍÄ£Ê½
+                DMX_LIN1_SEND();  // è®¾ç½®ä¸ºå‘é€æ¨¡å¼
                 break;
                 
             case DR_RECV_DATA: 
             case DR_RECV_RESET:
-                DMX_LIN1_RECV();  // ÉèÖÃÎª½ÓÊÕÄ£Ê½
+                DMX_LIN1_RECV();  // è®¾ç½®ä¸ºæ¥æ”¶æ¨¡å¼
                 break;
         }
     }
 }
 
 /**
- * @brief ·¢ËÍBREAKÆğÊ¼ĞÅºÅ
- * @param dr_line DMXÏßÂ·Ö¸Õë
- * @note ÓÃÓÚDMXÖ¡Í¬²½
+ * @brief å‘é€BREAKèµ·å§‹ä¿¡å·
+ * @param dr_line DMXçº¿è·¯æŒ‡é’ˆ
+ * @note ç”¨äºDMXå¸§åŒæ­¥
  */
 static void dr_line1_send_reset(dr_line_t *dr_line)
 {
     if(dr_line == dr_line1) {
-        // ´¥·¢BREAKĞÅºÅ
+        // è§¦å‘BREAKä¿¡å·
         DR_LINE1_UART->CR1 |= USART_CR1_SBK;
         
-        // µÈ´ıBREAK·¢ËÍÍê³É
+        // ç­‰å¾…BREAKå‘é€å®Œæˆ
         while(DR_LINE1_UART->CR1 & USART_CR1_SBK);
     }
 }
 
 /**
- * @brief ¹Ø±ÕDMXÏßÂ·
- * @param dr_line DMXÏßÂ·Ö¸Õë 
+ * @brief å…³é—­DMXçº¿è·¯
+ * @param dr_line DMXçº¿è·¯æŒ‡é’ˆ 
  */
 static void dr_line1_close(dr_line_t *dr_line)
 {
     if(dr_line == dr_line1) {
-        //¹Ø±ÕBREAKÖĞ¶Ï
+        //å…³é—­BREAKä¸­æ–­
         DR_LINE1_UART->CR2 &= ~USART_CR2_LBDIE;
-        // ÖĞÖ¹µ±Ç°UART´«Êä
+        // ä¸­æ­¢å½“å‰UARTä¼ è¾“
         HAL_UART_Abort(&dr_line1_uart);  
     }
 }
 
 /**
- * @brief ·¢ËÍÊı¾İ
- * @param dr_line DMXÏßÂ·Ö¸Õë
- * @param data ·¢ËÍÊı¾İ»º³åÇø
- * @param size Êı¾İ³¤¶È
+ * @brief å‘é€æ•°æ®
+ * @param dr_line DMXçº¿è·¯æŒ‡é’ˆ
+ * @param data å‘é€æ•°æ®ç¼“å†²åŒº
+ * @param size æ•°æ®é•¿åº¦
  */
 static void dr_line1_transmit(dr_line_t *dr_line, uint8_t *data, uint32_t size)
 {
     if(dr_line == dr_line1) {
-        HAL_UART_Transmit_DMA(&dr_line1_uart, data, size);  // DMA·½Ê½·¢ËÍ
+        HAL_UART_Transmit_DMA(&dr_line1_uart, data, size);  // DMAæ–¹å¼å‘é€
     }
 }
 
 /**
- * @brief ½ÓÊÕÊı¾İ
- * @param dr_line DMXÏßÂ·Ö¸Õë
- * @param data ½ÓÊÕÊı¾İ»º³åÇø
- * @param size ½ÓÊÕÊı¾İ³¤¶È
+ * @brief æ¥æ”¶æ•°æ®
+ * @param dr_line DMXçº¿è·¯æŒ‡é’ˆ
+ * @param data æ¥æ”¶æ•°æ®ç¼“å†²åŒº
+ * @param size æ¥æ”¶æ•°æ®é•¿åº¦
  */
 static void dr_line1_receive(dr_line_t *dr_line, uint8_t *data, uint32_t size)
 {
     if(dr_line == dr_line1) {
-        // ¿ªÆôBREAKÖĞ¶Ï
+        // å¼€å¯BREAKä¸­æ–­
         DR_LINE1_UART->CR2 |= USART_CR2_LBDIE;
-        // ÖĞ¶Ï·½Ê½½ÓÊÕ
+        // ä¸­æ–­æ–¹å¼æ¥æ”¶
         HAL_UART_Receive_IT(&dr_line1_uart, data, size);  
     }
 }
 
-//DMX+RDM´®¿Ú³õÊ¼»¯
+//DMX+RDMä¸²å£åˆå§‹åŒ–
 void dr_line1_init(void)
 {
     GPIO_InitTypeDef GPIO_InitStruct = {0};
     
-    //Ê¹ÄÜÏà¹ØÍâÉèÊ±ÖÓ
+    //ä½¿èƒ½ç›¸å…³å¤–è®¾æ—¶é’Ÿ
     DR_LINE1_UART_CLK_ENABLE();
     DR_LINE1_DMA_CLK_ENABLE();
 
@@ -169,20 +169,20 @@ void dr_line1_init(void)
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
     GPIO_InitStruct.Alternate = DR_LINE1_TX_AF; 
     HAL_GPIO_Init(DR_LINE1_TX_PORT, &GPIO_InitStruct);
-    //¸´ÓÃÓ³Éä²»Í¬£¡£¡£¡
+    //å¤ç”¨æ˜ å°„ä¸åŒï¼ï¼ï¼
     GPIO_InitStruct.Alternate = DR_LINE1_RX_AF; 
     GPIO_InitStruct.Pin = DR_LINE1_RX_PIN;
     GPIO_InitStruct.Pull = GPIO_PULLUP;
     HAL_GPIO_Init(DR_LINE1_RX_PORT, &GPIO_InitStruct);
     
-    //ÅäÖÃRDEÒı½Å (PB5)
+    //é…ç½®RDEå¼•è„š (PB5)
     GPIO_InitStruct.Pin = GPIO_PIN_5;
     GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
     HAL_GPIO_Init(DR_LINE1_RDE_PORT, &GPIO_InitStruct);
     
-    //ÅäÖÃUSART
+    //é…ç½®USART
     dr_line1_uart.Instance = DR_LINE1_UART;
     dr_line1_uart.Init.BaudRate = 250000;
     dr_line1_uart.Init.WordLength = UART_WORDLENGTH_8B;
@@ -193,7 +193,7 @@ void dr_line1_init(void)
     dr_line1_uart.Init.OverSampling = UART_OVERSAMPLING_8;
     HAL_UART_Init(&dr_line1_uart);
 
-    //ÅäÖÃDMA·¢ËÍ
+    //é…ç½®DMAå‘é€
     dr_line1_tx_dma.Instance = DR_LINE1_TX_DMA_CHANNEL;
     dr_line1_tx_dma.Init.Direction = DMA_MEMORY_TO_PERIPH;
     dr_line1_tx_dma.Init.PeriphInc = DMA_PINC_DISABLE;
@@ -207,14 +207,14 @@ void dr_line1_init(void)
     HAL_DMA_ChannelMap(&dr_line1_tx_dma, DR_LINE1_TX_DMA_CHANNEL_MAP);
 
     
-    //¿ªÆôBREAKÖĞ¶Ï
+    //å¼€å¯BREAKä¸­æ–­
     DR_LINE1_UART->CR2 |= USART_CR2_LBDIE;
-    //¿ªÆôLINÄ£Ê½
+    //å¼€å¯LINæ¨¡å¼
     DR_LINE1_UART->CR2 |= USART_CR2_LINEN;
-    //¼ì²â11Î»µÍµçÆ½Îª¶Ï¿ª
+    //æ£€æµ‹11ä½ä½ç”µå¹³ä¸ºæ–­å¼€
     DR_LINE1_UART->CR2 |= UART_LINBREAKDETECTLENGTH_11B;
 
-    //ÅäÖÃNVIC
+    //é…ç½®NVIC
     HAL_NVIC_SetPriority(DR_LINE1_UART_IRQN, 0, 0);
     HAL_NVIC_EnableIRQ(DR_LINE1_UART_IRQN);
     HAL_NVIC_SetPriority(DR_LINE1_TX_DMA_IRQN, 0, 0);
@@ -235,16 +235,16 @@ void dr_line1_init(void)
         dr_line_mode_set(dr_line1, DMX_RDM_INPUT);
 }
 
-/***** ÖĞ¶Ï·şÎñº¯Êı *****/
+/***** ä¸­æ–­æœåŠ¡å‡½æ•° *****/
 /***
- * Ê¹ÓÃHAL_Transmit_DMA()Ê±£¬HAL¿â»á¸ü»»·¢ËÍÍê³ÉÂß¼­£¬ÔÚDMA´«ÊäÍê³ÉÖĞ¶ÏÖĞ¿ªÆô´®¿Ú´«ÊäÍê³ÉÖĞ¶Ï
- * µ«ÊÇÔÚ×îºóÒ»¸ö×Ö½Ú´«ÊäÍê³ÉÇ°£¬´®¿ÚÒÑ¾­´¥·¢¹ı´«ÊäÍê³ÉÖĞ¶Ï£¬µ¼ÖÂ´«ÊäÍê³ÉÖĞ¶ÏÌáÇ°´¥·¢£¬´ËÊ±Èç¹û½øÈë·¢ËÍÍê³É»Øµ÷º¯Êı£¬½«»áµ¼ÖÂ×îºóÒ»Î»Êı¾İ¶ªÊ§
- * ¼òµ¥µÄ½â¾ö°ì·¨ÊÇµÈ´ıTCÖÃÎ»£¬È»ºóÔÙ½øÈë·¢ËÍÍê³ÉÍê³É»Øµ÷º¯Êı£¬µ«ÊÇÔÚ¿ªÆô¶àÂ·Ê±¿ÉÄÜ»áµ¼ÖÂÆäËûÂ·´®¿ÚÒç³ö
- * ËùÒÔĞèÒªĞŞ¸ÄHAL¿âµÄÕâ¸öº¯Êı  UART_DMATransmitCplt
+ * ä½¿ç”¨HAL_Transmit_DMA()æ—¶ï¼ŒHALåº“ä¼šæ›´æ¢å‘é€å®Œæˆé€»è¾‘ï¼Œåœ¨DMAä¼ è¾“å®Œæˆä¸­æ–­ä¸­å¼€å¯ä¸²å£ä¼ è¾“å®Œæˆä¸­æ–­
+ * ä½†æ˜¯åœ¨æœ€åä¸€ä¸ªå­—èŠ‚ä¼ è¾“å®Œæˆå‰ï¼Œä¸²å£å·²ç»è§¦å‘è¿‡ä¼ è¾“å®Œæˆä¸­æ–­ï¼Œå¯¼è‡´ä¼ è¾“å®Œæˆä¸­æ–­æå‰è§¦å‘ï¼Œæ­¤æ—¶å¦‚æœè¿›å…¥å‘é€å®Œæˆå›è°ƒå‡½æ•°ï¼Œå°†ä¼šå¯¼è‡´æœ€åä¸€ä½æ•°æ®ä¸¢å¤±
+ * ç®€å•çš„è§£å†³åŠæ³•æ˜¯ç­‰å¾…TCç½®ä½ï¼Œç„¶åå†è¿›å…¥å‘é€å®Œæˆå®Œæˆå›è°ƒå‡½æ•°ï¼Œä½†æ˜¯åœ¨å¼€å¯å¤šè·¯æ—¶å¯èƒ½ä¼šå¯¼è‡´å…¶ä»–è·¯ä¸²å£æº¢å‡º
+ * æ‰€ä»¥éœ€è¦ä¿®æ”¹HALåº“çš„è¿™ä¸ªå‡½æ•°  UART_DMATransmitCplt
  * 
  *  CLEAR_BIT(huart->Instance->CR3, USART_CR3_DMAT);
  *
- *  ÔÚÕâÁ½ĞĞÖĞ¼ÓÈëÏÂÃæÕâ¸öÅĞ¶Ï£¬ÕâÑùÔÚDMA´«Êä¹ı³ÌÖĞÎó´¥·¢ÁË´«ÊäÍê³É±êÖ¾Î»£¬Ò²ÄÜ¹»Çå³ı
+ *  åœ¨è¿™ä¸¤è¡Œä¸­åŠ å…¥ä¸‹é¢è¿™ä¸ªåˆ¤æ–­ï¼Œè¿™æ ·åœ¨DMAä¼ è¾“è¿‡ç¨‹ä¸­è¯¯è§¦å‘äº†ä¼ è¾“å®Œæˆæ ‡å¿—ä½ï¼Œä¹Ÿèƒ½å¤Ÿæ¸…é™¤
  *  if(huart->Instance == USART1)
  *  {
  *     __HAL_UART_CLEAR_FLAG(huart, UART_FLAG_TC);
@@ -253,7 +253,7 @@ void dr_line1_init(void)
  *  SET_BIT(huart->Instance->CR1, USART_CR1_TCIE);
  *
  *
- *  ÕâÑù¾Í¿ÉÒÔÔÚÕıÈ·Ê±»úÓÉ´®¿Ú´¥·¢  HAL_UART_TxCpltCallback(huart); »Øµ÷º¯Êı
+ *  è¿™æ ·å°±å¯ä»¥åœ¨æ­£ç¡®æ—¶æœºç”±ä¸²å£è§¦å‘  HAL_UART_TxCpltCallback(huart); å›è°ƒå‡½æ•°
  *
  */
 //DMX TX
@@ -261,15 +261,15 @@ void DR_LINE1_TX_DMA_IRQHANDLER(void)
 {
     HAL_DMA_IRQHandler(&dr_line1_tx_dma);
 }
-//DMX´®¿ÚÖĞ¶Ï
+//DMXä¸²å£ä¸­æ–­
 void DR_LINE1_UART_IRQHANDLER(void)
 {
-    //ÊµÏÖ¶Ï¿ªĞÅºÅ¼ì²â½Ó¿Ú
+    //å®ç°æ–­å¼€ä¿¡å·æ£€æµ‹æ¥å£
     if(dr_line1_uart.Instance->CR2 & USART_CR2_LBDIE)
     {
         if(dr_line1_uart.Instance->SR & USART_SR_LBD)
         {
-            //Çå³ı±êÖ¾Î»
+            //æ¸…é™¤æ ‡å¿—ä½
             __HAL_UART_CLEAR_FLAG(&dr_line1_uart,USART_SR_LBD);
             dr_break_handle(dr_line1);
         }
@@ -277,15 +277,15 @@ void DR_LINE1_UART_IRQHANDLER(void)
 
     HAL_UART_IRQHandler(&dr_line1_uart);
 }
-/******************************** µ¥Â·DMX³õÊ¼»¯Ê¾Àı´úÂë½áÊø ********************************/
+/******************************** å•è·¯DMXåˆå§‹åŒ–ç¤ºä¾‹ä»£ç ç»“æŸ ********************************/
 
-//ÊµÏÖ·¢ËÍÍê³É½Ó¿Ú
+//å®ç°å‘é€å®Œæˆæ¥å£
 void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
 {
 	if(huart->Instance == DR_LINE1_UART)
 		dr_uart_txcomplete_handle(dr_line1);
 }
-//ÊµÏÖ½ÓÊÕÍê³É½Ó¿Ú
+//å®ç°æ¥æ”¶å®Œæˆæ¥å£
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
 	if(huart->Instance == DR_LINE1_UART)
@@ -297,27 +297,44 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
     __HAL_UART_CLEAR_OREFLAG(huart);
     __HAL_UART_CLEAR_PEFLAG(huart);
     __HAL_UART_CLEAR_NEFLAG(huart);
-	//ÊµÏÖ´íÎóÖØÆô½Ó¿Ú
+	//å®ç°é”™è¯¯é‡å¯æ¥å£
 	if(huart->Instance == DR_LINE1_UART)
 		dr_uart_error_handle(dr_line1);
 }
 
 
-/******************************** ¶ÔÓÃ»§¿ª·ÅµÄ»Øµ÷º¯Êı ********************************/
-//·¢ËÍÇ°»Øµ÷º¯Êı£¬ÓÃÓÚĞŞ¸Ä·¢ËÍÊı×é
+/******************************** å¯¹ç”¨æˆ·å¼€æ”¾çš„å›è°ƒå‡½æ•° ********************************/
+//å‘é€å‰å›è°ƒå‡½æ•°ï¼Œç”¨äºä¿®æ”¹å‘é€æ•°ç»„
 void dmx_before_send_callback(dr_line_t *dr_line)
 {    
 
 }
-//RDM½â°üÍê³É»Øµ÷º¯Êı
+//RDMè§£åŒ…å®Œæˆå›è°ƒå‡½æ•°
 void rdm_unpack_complete_callback(dr_line_t *dr_line)
 {
 
 }
-//DMX½â°üÍê³É»Øµ÷º¯Êı
+//DMXè§£åŒ…å®Œæˆå›è°ƒå‡½æ•°
 void dmx_unpack_complete_callback(dr_line_t *dr_line)
 {
+    if(dr_line == dr_line1)
+    {
+        uint8_t *dmx_data = __DR_DMX_PARSE(dr_line);
 
+        rgb5050_set(0, dmx_data[0], dmx_data[1], dmx_data[2]);
+
+        if(__DR_DMX_MODE(dr_line) == 2)
+            rgb5050_set(1, dmx_data[3], dmx_data[4], dmx_data[5]);
+    }
+}
+//é“¾è·¯ä¿¡å·æ–­å¼€å›è°ƒå‡½æ•°
+void dmx_refreash_tim_handle(dr_line_t *dr_line)
+{
+    if(dr_line == dr_line1)
+    {
+        rgb5050_set(0, 0, 0, 0);
+        rgb5050_set(1, 0, 0, 0);
+    }
 }
 
 #endif
